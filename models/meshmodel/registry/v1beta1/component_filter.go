@@ -51,7 +51,9 @@ func (cf *ComponentFilter) Create(m map[string]interface{}) {
 	if m == nil {
 		return
 	}
-	cf.Name = m["name"].(string)
+	if name, ok := m["name"].(string); ok {
+		cf.Name = name
+	}
 }
 
 func countUniqueComponents(components []componentDefinitionWithModel) int {

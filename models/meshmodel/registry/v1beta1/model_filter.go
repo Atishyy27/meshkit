@@ -39,7 +39,9 @@ func (mf *ModelFilter) Create(m map[string]interface{}) {
 	if m == nil {
 		return
 	}
-	mf.Name = m["name"].(string)
+	if name, ok := m["name"].(string); ok {
+		mf.Name = name
+	}
 }
 
 func countUniqueModels(models []model.ModelDefinition) int {
